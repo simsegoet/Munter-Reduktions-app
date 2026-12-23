@@ -1,6 +1,5 @@
 # Munter Reduktionsrechner
 
-Einfache deutsche PWA ohne UI-Framework, Konto, Datenbank oder externe Laufzeitdienste. Die Rechnung läuft auf dem Gerät. Eingaben werden nicht gespeichert.
 
 ## Lokal starten
 
