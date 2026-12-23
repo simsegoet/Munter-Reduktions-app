@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c36">
+  <meta name="description" content="Offline-Rechner zur professionellen Reduktionsmethode nach Munter.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Munter · Reduktionsrechner</title>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">MUNTER · REDUKTIONSMETHODE</p>
+      <h1>Reduktionsrechner</h1>
+      <p>Gefahrenstufe wählen, Einschätzung anpassen und Reduktionsfaktoren markieren.</p>
+      <p id="offline-status" class="status" role="status">Offline-Vorbereitung läuft …</p>
+    </header>
+
+    <form id="assessment">
+      <section class="card" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">1. Lawinenlagebericht</h2>
+        <label for="level">Gefahrenstufe laut Prognose</label>
+        <select id="level" name="level" required>
+          <option value="">Bitte wählen</option>
+          <option value="1">1 · Gering</option>
+          <option value="2">2 · Mäßig</option>
+          <option value="3">3 · Erheblich</option>
+          <option value="4">4 · Groß</option>
+        </select>
+        <p id="forecast-value" class="hint">Gefahrenpotential: noch nicht gewählt</p>
+      </section>
+
+      <section class="card" aria-labelledby="potential-title">
+        <h2 id="potential-title">2. Eigene Einschätzung</h2>
+        <label for="potential">Gefahrenpotential für die Rechnung</label>
+        <input id="potential" name="potential" type="number" min="0" step="any" inputmode="decimal" disabled aria-describedby="adjustment potential-help">
+        <p id="adjustment" class="hint">Zuerst die Gefahrenstufe auswählen.</p>
+        <p id="potential-help" class="hint">Höher = gefährlicher, niedriger = weniger gefährlich als der Ausgangswert. Die offizielle Gefahrenstufe bleibt unverändert. Eine neue Gefahrenstufe setzt das Zahlenfeld auf ihren Ausgangswert zurück.</p>
+        <button id="restore" type="button" class="secondary" disabled>Ausgangswert übernehmen</button>
+      </section>
+
+      <section class="card" aria-labelledby="factors-title">
+        <h2 id="factors-title">3. Reduktionsfaktoren</h2>
+        <label class="wet-option"><input id="wet" type="checkbox"> Nasser Schnee</label>
+        <p class="hint">Bei nassem Schnee werden alle zweitklassigen Faktoren abgewählt und gesperrt.</p>
+        <fieldset class="first">
+          <legend>Erstklassig · Hangneigung</legend>
+          <p class="hint">Eine Alternative wählen. Bei ERHEBLICH ist diese Auswahl Pflicht.</p>
+          <div id="slope-options"></div>
+        </fieldset>
+        <fieldset class="second">
+          <legend>Zweitklassig · Gelände</legend>
+          <p class="hint">Nr. 4, 5 und 6 sind Alternativen. Nr. 7 ist separat wählbar.</p>
+          <div id="aspect-options"></div>
+          <div id="frequent-options"></div>
+        </fieldset>
+        <fieldset class="third">
+          <legend>Drittklassig · Gruppe</legend>
+          <p class="hint">Eine Alternative wählen.</p>
+          <div id="people-options"></div>
+          <p class="hint">Entlastungsabstand: mindestens 10 m im Aufstieg; sehr große Abstände bei der Abfahrt.</p>
+        </fieldset>
+      </section>
+    </form>
+
+    <section class="card result" aria-labelledby="result-title" aria-live="polite" aria-atomic="true">
+      <h2 id="result-title">Ergebnis · Restrisiko</h2>
+      <div id="result-value" class="result-number">—</div>
+      <p id="formula">Noch keine Berechnung.</p>
+      <p id="verdict"></p>
+      <ul id="errors"></ul>
+      <p id="level-four" class="warning" hidden>Stufe 4 · Groß: Die Zahl ist nur eine rechnerische Fortführung mit Gefahrenpotential 16. Sie bestätigt nicht die Anwendbarkeit dieses Schemas bei Stufe 4 und gibt keine Freigabe für eine Tour oder einen Hang.</p>
+    </section>
+
+    <details class="card">
+      <summary>Zur Methode und zur Offline-Nutzung</summary>
+      <p>Restrisiko = angepasstes Gefahrenpotential ÷ Produkt der gültigen Reduktionsfaktoren. Ohne gewählten Faktor ist das Produkt 1.</p>
+      <p>Ein Wert ≤ 1 erfüllt das numerische Kriterium der Methode innerhalb ihres Anwendungsbereichs. Er ist weder eine Lawinenwahrscheinlichkeit noch eine Sicherheitsgarantie. Die Reduktionsmethode ergänzt die Beurteilung vor Ort und den vollständigen Lawinenlagebericht.</p>
+      <p>Das Schema enthält die Formulierung „um 35°“. Diese wird hier unverändert übernommen; die App leitet daraus keine exakte Winkelgrenze ab. Ein Hang unter 30° wird nicht automatisch als sicher bewertet.</p>
+      <p>Die manuelle Anpassung ist deine eigene Eingabe. Die App bewertet nicht, ob eine Erhöhung oder Absenkung fachlich begründet ist.</p>
+      <p>Einmal online vollständig laden und auf „Offline bereit“ warten. Danach kann die App ohne Internet geöffnet werden. Vor der Tour im Flugmodus erneut öffnen und prüfen. Gelöschte Browserdaten erfordern ein erneutes Laden.</p>
+      <p>Es werden keine aktuellen Lawinenprognosen abgerufen und keine Eingaben gespeichert. Nach erneutem Öffnen beginnt eine neue Beurteilung.</p>
+      <p><a href="https://www.sac-cas.ch/de/die-alpen/reduktionsmethode-ein-neues-werkzeug-zur-beurteilung-der-lawinengefahr-14303/" target="_blank" rel="noopener noreferrer">Methodenbeschreibung beim SAC (Internet erforderlich)</a></p>
+    </details>
+    <footer>Für eine neue Beurteilung die Seite neu laden.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
