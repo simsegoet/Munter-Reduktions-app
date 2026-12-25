@@ -7,7 +7,7 @@
     "build": "tsc",
     "check": "tsc --noEmit",
     "dev": "node server.mjs",
-    "test": "node --test tests/calculator.test.mjs"
+    "test": "node --test tests/calculator.test.mjs tests/messages.test.mjs"
   },
   "devDependencies": {
     "typescript": "~5.9.3"

@@ -1,4 +1,8 @@
 import { calculate, factors, potentials } from "./calculator.js";
+import { messageCategory, pickMessage } from "./messages.js";
+
+let lastMessageCategory = "";
+let currentMessage = "";
 
 const level = document.querySelector("select");
 const potential = [...document.querySelectorAll("input")].find(el => el.id === "potential");
@@ -61,17 +65,19 @@ function update() {
     text("result-value", "—");
     text("formula", "Bitte die Angaben vervollständigen.");
     text("verdict", "");
+    lastMessageCategory = "";
     return;
   }
   // Kleine positive Werte nicht irreführend als Null anzeigen.
   text("result-value", result.risk < 0.0001 ? "< 0,0001" : format(result.risk));
   const divisor = result.selected.map(f => f.value).join(" × ") || "1";
   text("formula", `${format(value)} ÷ (${divisor}) = Restrisiko · RF-Produkt: ${result.product}`);
-  text("verdict", danger === 4
-    ? "Rechnerischer Wert außerhalb des hier bestätigten Anwendungsbereichs."
-    : result.risk <= 1
-      ? "Numerisches Kriterium ≤ 1 erfüllt. Keine Sicherheitsgarantie."
-      : "Numerisches Kriterium ≤ 1 nicht erfüllt.");
+  const category = messageCategory(result.risk);
+  if (category !== lastMessageCategory) {
+    currentMessage = pickMessage(result.risk);
+    lastMessageCategory = category;
+  }
+  text("verdict", currentMessage);
 }
 
 level.addEventListener("change", () => {
