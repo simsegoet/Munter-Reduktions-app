@@ -6,7 +6,7 @@ The app works offline after its initial setup. It does not retrieve avalanche fo
 
 ## Install on your phone
 
-Open the [app website](https://simsegoet.github.io/Munter-Reduktions-app/) once it has been published. The GitHub repository page contains the source code; installation uses the app website.
+Open the [app website](https://simsegoet.github.io/Munter-Reduktions-app/).
 
 ### Android
 
