@@ -8,6 +8,8 @@ const level = document.querySelector("select");
 const potential = [...document.querySelectorAll("input")].find(el => el.id === "potential");
 const wet = [...document.querySelectorAll("input")].find(el => el.id === "wet");
 const restore = [...document.querySelectorAll("button")].find(el => el.id === "restore");
+const decrease = [...document.querySelectorAll("button")].find(el => el.id === "decrease");
+const increase = [...document.querySelectorAll("button")].find(el => el.id === "increase");
 const text = (id, value) => { document.getElementById(id).textContent = value; };
 const format = value => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 4 }).format(value);
 const checkboxes = () => [...document.querySelectorAll("input")].filter(el => el.name === "factor");
@@ -42,6 +44,9 @@ function update() {
   const danger = Number(level.value);
   const value = potential.value === "" ? NaN : potential.valueAsNumber;
   const base = potentials[danger];
+  const canAdjust = Boolean(danger) && Number.isFinite(value) && value > 0;
+  increase.disabled = !canAdjust;
+  decrease.disabled = !canAdjust || value <= 1;
   text("forecast-value", danger ? `Gefahrenpotential laut Prognosestufe: ${base}` : "Gefahrenpotential: noch nicht gewählt");
   if (!danger) {
     text("adjustment", "Zuerst die Gefahrenstufe auswählen.");
@@ -87,6 +92,13 @@ level.addEventListener("change", () => {
   update();
 });
 potential.addEventListener("input", update);
+for (const [index, button] of [decrease, increase].entries()) {
+  button.addEventListener("click", () => {
+    if (button.disabled) return;
+    potential.value = String(Number((potential.valueAsNumber + (index === 0 ? -1 : 1)).toFixed(10)));
+    update();
+  });
+}
 restore.addEventListener("click", () => {
   potential.value = String(potentials[Number(level.value)]);
   update();

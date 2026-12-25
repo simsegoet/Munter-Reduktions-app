@@ -15,6 +15,8 @@ select, input[type=number] { width: 100%; padding: 12px; min-height: 48px; font:
 input[type=checkbox] { width: 22px; height: 22px; margin: 0; accent-color: #183c36; flex-shrink: 0; }
 input:disabled, button:disabled { opacity: .5; }
 button { font: inherit; cursor: pointer; min-height: 44px; padding: 8px 14px; border: 1px solid #bccabe; border-radius: 8px; color: #183c36; background: #f3f6f0; }
+.potential-control { display: grid; grid-template-columns: 1fr minmax(70px, .8fr) 1fr; gap: 8px; }
+.potential-control button { padding: 8px; }
 :focus-visible { outline: 3px solid #156bc1; outline-offset: 3px; }
 .wet-option { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; }
 fieldset { margin: 24px 0 0; padding: 12px; border: 1px solid #dce3db; border-top: 5px solid; border-radius: 8px; min-width: 0; }
@@ -38,3 +40,4 @@ details p { font-size: .9rem; }
 a { color: #155e62; }
 footer { text-align: center; }
 @media (max-width: 400px) { .card { padding: 16px; } fieldset { padding: 8px; } .factor { gap: 8px; font-size: .9rem; } }
+@media (max-width: 400px) { .potential-control { grid-template-columns: repeat(2, minmax(0, 1fr)); } .potential-control input { grid-column: 1 / -1; grid-row: 1; } }

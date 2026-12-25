@@ -37,10 +37,14 @@
       <section class="card" aria-labelledby="potential-title">
         <h2 id="potential-title">2. Eigene Einschätzung</h2>
         <label for="potential">Gefahrenpotential für die Rechnung</label>
-        <input id="potential" name="potential" type="number" min="0" step="any" inputmode="decimal" disabled aria-describedby="adjustment potential-help">
+        <div class="potential-control">
+          <button id="decrease" type="button" disabled aria-controls="potential">− Sicherer</button>
+          <input id="potential" name="potential" type="number" min="0" step="any" inputmode="decimal" disabled aria-describedby="adjustment potential-help">
+          <button id="increase" type="button" disabled aria-controls="potential">+ Gefährlicher</button>
+        </div>
         <p id="adjustment" class="hint">Zuerst die Gefahrenstufe auswählen.</p>
-        <p id="potential-help" class="hint">Höher = gefährlicher, niedriger = weniger gefährlich als der Ausgangswert. Die offizielle Gefahrenstufe bleibt unverändert. Eine neue Gefahrenstufe setzt das Zahlenfeld auf ihren Ausgangswert zurück.</p>
-        <button id="restore" type="button" class="secondary" disabled>Ausgangswert übernehmen</button>
+        <p id="potential-help" class="hint">Ist die Situation gefährlicher oder weniger gefählich als die reine Lawinenwarnstufe vermuten lässt? Was steht im Text wie schauts im Gelände aus...</p>
+        <button id="restore" type="button" class="secondary" disabled>Auf Ausgangswert zurücksetzen.</button>
       </section>
 
       <section class="card" aria-labelledby="factors-title">
